@@ -4,8 +4,6 @@
 
 #include "game.hpp"
 
-#include "buildcfg.h"
-
 #define _USE_MATH_DEFINES
 #include <cmath>
 
@@ -75,7 +73,7 @@ void Game::handle_event(const SDL_Event& event)
                     if (!puzzle_mode) {
                         puzzle_mode = true;
                     } else {
-                        SDL_Event quit {};
+                        SDL_Event quit { };
                         quit.type = SDL_EVENT_QUIT;
                         SDL_PushEvent(&quit);
                     }

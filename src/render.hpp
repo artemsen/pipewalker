@@ -6,11 +6,13 @@
 
 #include <SDL3/SDL.h>
 
+#include <cstdint>
+
 /** UI renderer. */
 class Render {
 public:
     /** Available textures. */
-    enum TextureId {
+    enum TextureId : std::uint8_t {
         WindowBkg,      // main environment background
         CellBkg,        // cell background
         Title,          // title ("PipeWalker")

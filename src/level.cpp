@@ -12,7 +12,7 @@ void Level::generate()
 
     // reset cells state
     cells.resize(width * height);
-    std::fill(cells.begin(), cells.end(), Cell {});
+    std::fill(cells.begin(), cells.end(), Cell { });
 
     // install sender (server)
     sender.x = mtrand::get(static_cast<size_t>(1), width - 1);

@@ -6,6 +6,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <cstdint>
 #include <filesystem>
 
 /** Sound subsystem. */
@@ -14,7 +15,7 @@ public:
     ~Sound();
 
     /** Available sounds. */
-    enum Type {
+    enum Type : std::uint8_t {
         Clatz,   ///< Rotation complete sound
         Complete ///< Level complete sound
     };
@@ -45,7 +46,7 @@ private:
         Uint8* data; ///< Plain wave data
         Uint32 size; ///< Size of wave data
     };
-    Wave waves[2] = {}; ///< Wav data instances
+    Wave waves[2] = { }; ///< Wav data instances
 
     SDL_AudioStream* stream; ///< Output audio stream
 };

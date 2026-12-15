@@ -5,6 +5,7 @@
 #pragma once
 
 #include <bitset>
+#include <cstdint>
 #include <vector>
 
 /** Position (coordinates). */
@@ -23,7 +24,7 @@ struct Position {
 class Side {
 public:
     /** Sides. */
-    enum Type { Top, Right, Bottom, Left };
+    enum Type : std::uint8_t { Top, Right, Bottom, Left };
 
     /** Max number of sides (top, left, ...). */
     static constexpr size_t max = 4;
@@ -45,7 +46,7 @@ private:
 class Pipe {
 public:
     /** Pipe type. */
-    enum Type { None, Half, Bent, Straight, Fork };
+    enum Type : std::uint8_t { None, Half, Bent, Straight, Fork };
 
     /**
      * Get pipe angle.
@@ -90,10 +91,10 @@ struct Cell {
     static constexpr size_t rotation_time = 300;
 
     /** Cell object type. */
-    enum Object { Empty, Sender, Receiver };
+    enum Object : std::uint8_t { Empty, Sender, Receiver };
 
     /** Cell state. */
-    enum Status {
+    enum Status : std::uint8_t {
         Unchanged,         ///< Cell state unchanged
         RotationComplete,  ///< Rotation complete
         RotationInProgress ///< Updating in progress
